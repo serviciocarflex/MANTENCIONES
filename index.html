@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Mantenciones | Carflex</title>
+    <style>
+        :root {
+            --primary: #ff7225;
+            --primary-dark: #e65a15;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --green: #4CAF50;
+            --border: #e5e7eb;
+        }
+
+        /* RESET */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background-color: #f3f4f6;
+            padding: 20px;
+        }
+
+        /* FONDO */
+        body::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: url('fondo formulario.jpg') center/cover no-repeat;
+            filter: brightness(.55) blur(4px);
+            z-index: -1;
+        }
+
+        /* CONTENEDOR DE DOS COLUMNAS */
+        .main-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            background: rgba(255, 255, 255, .98);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 950px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, .3);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            animation: fade .4s ease-out;
+        }
+
+        /* COLUMNA IZQUIERDA */
+        .form-column {
+            padding: 40px;
+            border-right: 1px solid #eee;
+            text-align: center;
+        }
+
+        /* COLUMNA DERECHA */
+        .info-column {
+            padding: 40px;
+            background: #f9fafb;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .info-column h3 {
+            color: var(--text);
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .step {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .step-number {
+            background: #ffece2;
+            color: var(--primary);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+            font-size: 14px;
+        }
+
+        .step-content h4 {
+            font-size: 14px;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .step-content p {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.4;
+        }
+
+        .logo {
+            width: 160px;
+            margin-bottom: 18px;
+        }
+
+        h2 {
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: var(--muted);
+            margin-bottom: 22px;
+        }
+
+        /* PESTAÑAS */
+        .tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #f3f4f6;
+            padding: 5px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            gap: 5px;
+        }
+
+        .tab-btn {
+            margin-top: 0;
+            padding: 11px 10px;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 9px;
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.6);
+            color: var(--text);
+            transform: none;
+        }
+
+        .tab-btn.active {
+            background: #fff;
+            color: var(--primary);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        .tab-panel {
+            display: none;
+            animation: fade .25s ease-out;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        .input-group > span {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .helper-text {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 6px;
+            display: block;
+        }
+
+        input[type=text], input[type=email], textarea {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            font-size: 15px;
+            font-family: inherit;
+            outline: none;
+            transition: all .3s;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 95px;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(255, 114, 37, 0.1);
+        }
+
+        button[type="submit"], .btn-secondary {
+            width: 100%;
+            padding: 16px;
+            margin-top: 10px;
+            border-radius: 12px;
+            border: none;
+            background: var(--primary);
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .3s;
+        }
+
+        button[type="submit"]:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .msg {
+            margin-top: 16px;
+            font-size: 14px;
+            min-height: 20px;
+        }
+
+        .error {
+            background: #fef2f2;
+            color: #b91c1c;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #fee2e2;
+        }
+
+        .success-screen {
+            display: none;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .success-icon {
+            font-size: 60px;
+            margin-bottom: 18px;
+            display: block;
+        }
+
+        .success-screen h3 {
+            color: var(--text);
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .success-screen p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 22px;
+        }
+
+        .btn-secondary {
+            background: #374151;
+        }
+
+        .btn-secondary:hover {
+            background: #1f2937;
+        }
+
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 850px) {
+            .main-wrapper {
+                grid-template-columns: 1fr;
+                max-width: 460px;
+            }
+            .info-column {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-wrapper">
+    <div class="form-column">
+        <div id="form-screen">
+            <img src="Logo carflex.jpg" class="logo" alt="Carflex">
+            <h2>Portal de Mantenciones</h2>
+            <p class="subtitle">Gestiona el historial de mantenciones en dos pasos: primero solicita el detalle de OTs para revisión y luego emite el certificado final.</p>
+
+            <!-- SELECTOR DE PESTAÑAS -->
+            <div class="tabs">
+                <button type="button" class="tab-btn active" id="tab-btn-1" onclick="switchTab(1)">1. Solicitar OTs</button>
+                <button type="button" class="tab-btn" id="tab-btn-2" onclick="switchTab(2)">2. Emitir Certificado</button>
+            </div>
+
+            <!-- PASO 1: SOLICITAR OTs (EXCEL) -->
+            <form id="form-paso1" class="tab-panel active">
+                <div class="input-group">
+                    <span>Patente</span>
+                    <input id="p1-patente" type="text" placeholder="Ej: ABDC23" maxlength="6" required autocomplete="off">
+                </div>
+
+                <div class="input-group">
+                    <span>Correo Electrónico</span>
+                    <input id="p1-correo" type="email" placeholder="operaciones@carflex.cl" required>
+                </div>
+
+                <button type="submit" id="p1-btn">Enviar Excel de OTs</button>
+                <div id="p1-msg" class="msg"></div>
+            </form>
+
+            <!-- PASO 2: EMITIR CERTIFICADO FINAL -->
+            <form id="form-paso2" class="tab-panel">
+                <div class="input-group">
+                    <span>Patente</span>
+                    <input id="p2-patente" type="text" placeholder="Ej: ABDC23" maxlength="6" required autocomplete="off">
+                </div>
+
+                <div class="input-group">
+                    <span>Correo Destino</span>
+                    <input id="p2-correo" type="email" placeholder="ejemplo@correo.com" required>
+                </div>
+
+                <div class="input-group">
+                    <span>OTs Aprobadas</span>
+                    <textarea id="p2-ots" placeholder="Ej: 12345, 12380, 12410&#10;O una por línea" required></textarea>
+                    <span class="helper-text">Ingresa solo los números de OT depurados, separados por coma, espacio o salto de línea.</span>
+                </div>
+
+                <button type="submit" id="p2-btn">Emitir Certificado PDF</button>
+                <div id="p2-msg" class="msg"></div>
+            </form>
+        </div>
+
+        <div id="success-screen" class="success-screen">
+            <span class="success-icon">✅</span>
+            <h3 id="success-title">Solicitud enviada</h3>
+            <p id="success-text">El archivo fue enviado al correo:<br><strong id="correo-confirmado"></strong></p>
+            <button type="button" class="btn-secondary" onclick="resetForms()">Realizar otra solicitud</button>
+        </div>
+    </div>
+
+    <div class="info-column">
+        <h3>¿Cómo funciona?</h3>
+
+        <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+                <h4>Solicitar OTs (Operaciones)</h4>
+                <p>Ingresa la patente y tu correo en la pestaña <strong>1. Solicitar OTs</strong>. Recibirás un Excel con todas las mantenciones y OTs de la unidad.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+                <h4>Revisión y limpieza</h4>
+                <p>Revisa el Excel para identificar OTs que correspondan al mismo trabajo y define la lista limpia que debe ir en el certificado.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+                <h4>Emitir Certificado Final</h4>
+                <p>Vuelve a la pestaña <strong>2. Emitir Certificado</strong>, ingresa la patente, el correo destino y las OTs aprobadas para generar y enviar el PDF.</p>
+            </div>
+        </div>
+
+        <div style="margin-top: 20px; padding: 15px; background: #fff7ed; border-radius: 10px; border: 1px solid #ffedd5;">
+            <p style="font-size: 12px; color: #9a3412;"><strong>Nota:</strong> El sistema valida que la patente tenga formato correcto y elimina automáticamente OTs duplicadas antes de emitir el PDF.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Reemplaza por tus URLs reales de n8n
+    const WEBHOOK_SOLICITAR_OTS = "https://shale-alarm-prodigy.ngrok-free.dev/webhook/mantenciones-solicitar-ots";
+    const WEBHOOK_EMITIR_CERT   = "https://shale-alarm-prodigy.ngrok-free.dev/webhook/mantenciones-emitir-certificado";
+
+    function normalizarPatente(v) {
+        return v.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+    }
+
+    function patenteValida(p) {
+        return /^[A-Z]{4}[0-9]{2}$/.test(p) || /^[A-Z]{2}[0-9]{4}$/.test(p) || /^[A-Z]{2}[0-9]{2}[A-Z]{2}$/.test(p);
+    }
+
+    function parsearOTs(texto) {
+        const items = texto
+            .split(/[\s,;]+/)
+            .map(item => item.trim())
+            .filter(item => item.length > 0);
+        // Elimina duplicados exactos manteniendo el orden ingresado
+        return [...new Set(items)];
+    }
+
+    function switchTab(tabNumber) {
+        document.getElementById("tab-btn-1").classList.toggle("active", tabNumber === 1);
+        document.getElementById("tab-btn-2").classList.toggle("active", tabNumber === 2);
+        document.getElementById("form-paso1").classList.toggle("active", tabNumber === 1);
+        document.getElementById("form-paso2").classList.toggle("active", tabNumber === 2);
+    }
+
+    // Normalizar ambos inputs de patente
+    ["p1-patente", "p2-patente"].forEach(id => {
+        document.getElementById(id).addEventListener("input", e => {
+            e.target.value = normalizarPatente(e.target.value);
+        });
+    });
+
+    // ENVÍO PASO 1: SOLICITAR OTs
+    document.getElementById("form-paso1").addEventListener("submit", async e => {
+        e.preventDefault();
+        const patente = document.getElementById("p1-patente").value;
+        const correo = document.getElementById("p1-correo").value.trim();
+        const msg = document.getElementById("p1-msg");
+        const btn = document.getElementById("p1-btn");
+
+        if (!patenteValida(patente)) {
+            msg.className = "msg error";
+            msg.innerHTML = "Formato de patente inválido.";
+            return;
+        }
+
+        msg.className = "msg";
+        msg.innerHTML = "Procesando solicitud...";
+        btn.disabled = true;
+
+        try {
+            const response = await fetch(WEBHOOK_SOLICITAR_OTS, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    accion: "consultar_ots",
+                    patente,
+                    correo
+                })
+            });
+            if (!response.ok) throw new Error();
+
+            document.getElementById("success-title").textContent = "Excel de OTs en camino";
+            document.getElementById("success-text").innerHTML = `El detalle de mantenciones de la patente <strong>${patente}</strong> fue enviado a:<br><strong>${correo}</strong>`;
+            document.getElementById("form-screen").style.display = "none";
+            document.getElementById("success-screen").style.display = "block";
+        } catch (err) {
+            msg.className = "msg error";
+            msg.innerHTML = "Error de conexión. Intente nuevamente.";
+        }
+        btn.disabled = false;
+    });
+
+    // ENVÍO PASO 2: EMITIR CERTIFICADO
+    document.getElementById("form-paso2").addEventListener("submit", async e => {
+        e.preventDefault();
+        const patente = document.getElementById("p2-patente").value;
+        const correo = document.getElementById("p2-correo").value.trim();
+        const ots = parsearOTs(document.getElementById("p2-ots").value);
+        const msg = document.getElementById("p2-msg");
+        const btn = document.getElementById("p2-btn");
+
+        if (!patenteValida(patente)) {
+            msg.className = "msg error";
+            msg.innerHTML = "Formato de patente inválido.";
+            return;
+        }
+
+        if (ots.length === 0) {
+            msg.className = "msg error";
+            msg.innerHTML = "Debes ingresar al menos una OT.";
+            return;
+        }
+
+        msg.className = "msg";
+        msg.innerHTML = "Generando certificado...";
+        btn.disabled = true;
+
+        try {
+            const response = await fetch(WEBHOOK_EMITIR_CERT, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    accion: "emitir_certificado",
+                    patente,
+                    correo,
+                    ots
+                })
+            });
+            if (!response.ok) throw new Error();
+
+            document.getElementById("success-title").textContent = "Certificado emitido";
+            document.getElementById("success-text").innerHTML = `El certificado de la patente <strong>${patente}</strong> (${ots.length} OTs) fue enviado a:<br><strong>${correo}</strong>`;
+            document.getElementById("form-screen").style.display = "none";
+            document.getElementById("success-screen").style.display = "block";
+        } catch (err) {
+            msg.className = "msg error";
+            msg.innerHTML = "Error de conexión. Intente nuevamente.";
+        }
+        btn.disabled = false;
+    });
+
+    function resetForms() {
+        document.getElementById("form-paso1").reset();
+        document.getElementById("form-paso2").reset();
+        document.getElementById("p1-msg").innerHTML = "";
+        document.getElementById("p2-msg").innerHTML = "";
+        document.getElementById("success-screen").style.display = "none";
+        document.getElementById("form-screen").style.display = "block";
+    }
+</script>
+
+</body>
+</html>
