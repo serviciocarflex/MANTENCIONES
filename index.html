@@ -13,7 +13,7 @@
             --border: #e5e7eb;
         }
 
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
@@ -144,6 +144,13 @@
         input:focus {
             border-color: var(--primary);
             box-shadow: 0 0 0 4px rgba(255, 114, 37, .12);
+        }
+
+        .field-hint {
+            display: block;
+            margin-top: 6px;
+            font-size: 11.5px;
+            color: var(--muted);
         }
 
         /* BLOQUES NUMÉRICOS DE OT */
@@ -318,6 +325,11 @@
 </head>
 <body>
 
+<datalist id="lista-correos-carflex">
+    <option value="marco.diaz@carflex.cl">Marco Díaz</option>
+    <option value="christian.cuadra@carflex.cl">Christian Cuadra</option>
+</datalist>
+
 <div class="card">
     <div id="form-screen">
         <img src="Logo carflex.jpg" class="logo" alt="Carflex">
@@ -338,7 +350,8 @@
 
             <div class="input-group">
                 <span>Correo Electrónico</span>
-                <input id="p1-correo" type="email" placeholder="operaciones@carflex.cl" required>
+                <input id="p1-correo" type="email" list="lista-correos-carflex" placeholder="Selecciona o escribe un correo" required autocomplete="email">
+                <small class="field-hint">Haz clic para elegir un correo frecuente o escribe otro manualmente.</small>
             </div>
 
             <button type="submit" class="submit-btn" id="p1-btn">Enviar Excel de OTs</button>
@@ -354,7 +367,8 @@
 
             <div class="input-group">
                 <span>Correo Destino</span>
-                <input id="p2-correo" type="email" placeholder="ejemplo@correo.com" required>
+                <input id="p2-correo" type="email" list="lista-correos-carflex" placeholder="Selecciona o escribe un correo" required autocomplete="email">
+                <small class="field-hint">Haz clic para elegir un correo frecuente o escribe otro manualmente.</small>
             </div>
 
             <div class="input-group">
@@ -463,7 +477,7 @@
     document.getElementById("form-paso1").addEventListener("submit", async e => {
         e.preventDefault();
         const patente = document.getElementById("p1-patente").value;
-        const correo = document.getElementById("p1-correo").value.trim();
+        const correo = document.getElementById("p1-correo").value.trim().toLowerCase();
         const msg = document.getElementById("p1-msg");
         const btn = document.getElementById("p1-btn");
 
@@ -502,7 +516,7 @@
     document.getElementById("form-paso2").addEventListener("submit", async e => {
         e.preventDefault();
         const patente = document.getElementById("p2-patente").value;
-        const correo = document.getElementById("p2-correo").value.trim();
+        const correo = document.getElementById("p2-correo").value.trim().toLowerCase();
         const msg = document.getElementById("p2-msg");
         const btn = document.getElementById("p2-btn");
 
