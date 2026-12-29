@@ -345,7 +345,8 @@
         <form id="form-paso1" class="tab-panel active">
             <div class="input-group">
                 <span>Patente</span>
-                <input id="p1-patente" type="text" placeholder="Ej: ABDC23" maxlength="6" required autocomplete="off">
+                <input id="p1-patente" type="text" placeholder="Ej: TWJT47" maxlength="6" pattern="[A-Za-z]{4}[0-9]{2}" required autocomplete="off">
+                <small class="field-hint">4 letras seguidas de 2 números (6 caracteres).</small>
             </div>
 
             <div class="input-group">
@@ -362,7 +363,8 @@
         <form id="form-paso2" class="tab-panel">
             <div class="input-group">
                 <span>Patente</span>
-                <input id="p2-patente" type="text" placeholder="Ej: ABDC23" maxlength="6" required autocomplete="off">
+                <input id="p2-patente" type="text" placeholder="Ej: TWJT47" maxlength="6" pattern="[A-Za-z]{4}[0-9]{2}" required autocomplete="off">
+                <small class="field-hint">4 letras seguidas de 2 números (6 caracteres).</small>
             </div>
 
             <div class="input-group">
@@ -404,7 +406,7 @@
     }
 
     function patenteValida(p) {
-        return /^[A-Z]{4}[0-9]{2}$/.test(p) || /^[A-Z]{2}[0-9]{4}$/.test(p) || /^[A-Z]{2}[0-9]{2}[A-Z]{2}$/.test(p);
+        return /^[A-Z]{4}[0-9]{2}$/.test(p);
     }
 
     function soloNumeros(v) {
@@ -476,14 +478,14 @@
     // Paso 1: Solicitar OTs
     document.getElementById("form-paso1").addEventListener("submit", async e => {
         e.preventDefault();
-        const patente = document.getElementById("p1-patente").value;
+        const patente = normalizarPatente(document.getElementById("p1-patente").value);
         const correo = document.getElementById("p1-correo").value.trim().toLowerCase();
         const msg = document.getElementById("p1-msg");
         const btn = document.getElementById("p1-btn");
 
         if (!patenteValida(patente)) {
             msg.className = "msg error";
-            msg.innerHTML = "Formato de patente inválido.";
+            msg.innerHTML = "Formato de patente inválido. Debe tener 4 letras y 2 números (Ej: TWJT47).";
             return;
         }
 
@@ -515,7 +517,7 @@
     // Paso 2: Emitir Certificado
     document.getElementById("form-paso2").addEventListener("submit", async e => {
         e.preventDefault();
-        const patente = document.getElementById("p2-patente").value;
+        const patente = normalizarPatente(document.getElementById("p2-patente").value);
         const correo = document.getElementById("p2-correo").value.trim().toLowerCase();
         const msg = document.getElementById("p2-msg");
         const btn = document.getElementById("p2-btn");
@@ -528,7 +530,7 @@
 
         if (!patenteValida(patente)) {
             msg.className = "msg error";
-            msg.innerHTML = "Formato de patente inválido.";
+            msg.innerHTML = "Formato de patente inválido. Debe tener 4 letras y 2 números (Ej: TWJT47).";
             return;
         }
 
